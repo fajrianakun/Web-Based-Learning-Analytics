@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web-based Learning Analytics</title>
+  <title>Rekap Aktivitas & Analitik Belajar</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <!-- Halaman Awal: Identitas Siswa (Tengah & Background Babussalam.jpeg) -->
+  <!-- Halaman Login Tengah + Latar Babussalam.jpeg -->
   <section id="bagianLogin" class="halaman-login">
     <div class="kartu-login">
       <div class="ikon-header">🕌</div>
       <h1>Web-based Learning Analytics</h1>
-      <p class="subjudul-login">Santri Pondok pesantren Babussalam Socah, Bangkalan</p>
+      <p class="subjudul-login">Pilih kelas terlebih dahulu, lalu pilih nama dan masukkan password.</p>
 
       <form id="formIdentitas">
         <div class="grup-input">
-          <label for="inputKelas">Kelas</label>
+          <label for="inputKelas">1. Pilih Kelas</label>
           <select id="inputKelas" required>
             <option value="">-- Pilih Kelas --</option>
             <option value="8A">8A</option>
@@ -24,22 +25,26 @@
           </select>
         </div>
         <div class="grup-input">
-          <label for="inputNama">Nama Santri</label>
+          <label for="inputNama">2. Pilih Nama Siswa</label>
           <select id="inputNama" required disabled>
-            <option value="">Pilih kelas terlebih dahulu</option>
+            <option value="">-- Pilih Kelas Dahulu --</option>
           </select>
         </div>
-        <button type="submit" id="tombolMasuk" class="tombol-utama">Buka Checklist Saya</button>
+        <div class="grup-input">
+          <label for="inputPassword">3. Password</label>
+          <input type="password" id="inputPassword" required placeholder="Masukkan password" />
+        </div>
+        <button type="submit" id="tombolMasuk" class="tombol-utama">Masuk ke Checklist</button>
         <p id="pesanLogin" class="pesan-status"></p>
       </form>
     </div>
   </section>
 
-  <!-- Halaman Utama: Checklist & Rekap Individu -->
+  <!-- Halaman Utama -->
   <div id="bagianUtama" class="wadah tersembunyi">
     <header>
-      <h1>Web-based Learning Analytics</h1>
-      <p>Pengisian kotak centang harian individu siswa (sheet <strong>Mei</strong>)</p>
+      <h1>Rekap Aktivitas & Analitik Belajar</h1>
+      <p>Dashboard persentase harian, bulanan, analisa otomatis & checklist 3 kategori</p>
     </header>
 
     <section class="kartu kontrol">
@@ -47,62 +52,66 @@
         <strong id="infoSiswa">Nama Siswa</strong>
         <div class="waktu" id="infoKelas">Kelas</div>
       </div>
-      <button id="tombolGantiSiswa" class="tombol-sekunder" type="button">Ganti Nama</button>
-    </section>
-
-    <section class="kartu kontrol">
       <div class="kelompok-kontrol">
-        <label for="pilihTanggal">Pilih Tanggal:</label>
+        <label for="pilihTanggal">Tanggal:</label>
         <select id="pilihTanggal"></select>
-      </div>
-      <button id="tombolMuatUlang" class="tombol-sekunder" type="button">Muat Ulang</button>
-    </section>
-
-    <section class="kartu">
-      <h2>Ringkasan Tanggal <span id="labelTanggal">1</span> Mei</h2>
-      <div class="grid-ringkasan">
-        <div class="kotak-ringkasan">
-          <span>Aktivitas Terlaksana</span>
-          <strong id="jumlahSelesai">0 / 20</strong>
-        </div>
-        <div class="kotak-ringkasan">
-          <span>Persentase Keberhasilan</span>
-          <strong id="persenSelesai">0%</strong>
-        </div>
-      </div>
-      <div id="progresKategori">
-        <p class="teks-redup">Memuat data...</p>
+        <button id="tombolMuatUlang" class="tombol-sekunder" type="button">Muat Ulang</button>
+        <button id="tombolKeluar" class="tombol-sekunder" type="button">Keluar</button>
       </div>
     </section>
 
+    <!-- Bagian Atas: Grafik Harian, Grafik Bulanan & Analisa Otomatis -->
     <section class="kartu">
-      <h2>Daftar Centang Aktivitas</h2>
+      <div class="grid-grafik">
+        <div class="kotak-grafik">
+          <div class="kepala-grafik">
+            <h3>Persentase Harian (Tgl <span id="labelTanggal">1</span>)</h3>
+            <div class="grup-toggle">
+              <button type="button" class="btn-mini aktif" data-target="harian" data-tipe="bar">Bar</button>
+              <button type="button" class="btn-mini" data-target="harian" data-tipe="pie">Pie</button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartHarian"></canvas></div>
+        </div>
+
+        <div class="kotak-grafik">
+          <div class="kepala-grafik">
+            <h3>Persentase Bulanan (Mei)</h3>
+            <div class="grup-toggle">
+              <button type="button" class="btn-mini aktif" data-target="bulanan" data-tipe="bar">Bar</button>
+              <button type="button" class="btn-mini" data-target="bulanan" data-tipe="pie">Pie</button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartBulanan"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-analisa">
+        <div class="kotak-ringkasan">
+          <span>Harian (<span id="jumlahSelesai">0/20</span>)</span>
+          <strong id="persenHarian">0%</strong>
+          <span id="predikatHarian" class="badge">-</span>
+        </div>
+        <div class="kotak-ringkasan">
+          <span>Bulanan (Akumulasi)</span>
+          <strong id="persenBulanan">0%</strong>
+          <span id="predikatBulanan" class="badge">-</span>
+        </div>
+        <div class="kotak-analisa">
+          <strong>Analisa Otomatis</strong>
+          <p id="teksAnalisa">Memuat analisa...</p>
+        </div>
+      </div>
+    </section>
+
+<!-- Checklist 3 Bagian Ke Samping -->
+    <section class="kartu">
+      <h2>Checklist Aktivitas (3 Kategori)</h2>
       <form id="formCentang">
-        <div id="wadahCentang">
-          <p class="teks-redup">Memuat daftar aktivitas...</p>
-        </div>
-        <button type="submit" id="tombolSimpan" class="tombol-utama">Simpan ke Google Sheets</button>
-        <p id="pesanStatus" class="pesan-status"></p>
+        <div id="wadahCentang" class="grid-3-kolom"></div>
+        <p id="pesanStatus" class="pesan-status">Centang otomatis tersimpan ke Google Sheets.</p>
+        <button type="submit" id="tombolSimpan" class="tombol-sekunder tersembunyi">Simpan Manual</button>
       </form>
-    </section>
-
-    <section class="kartu">
-      <h2>Rekap Bulanan (Tanggal 1–31)</h2>
-      <div class="bungkus-tabel">
-        <table>
-          <thead>
-            <tr>
-              <th>Tanggal</th>
-              <th>Terlaksana</th>
-              <th>Persentase</th>
-              <th>Grafik</th>
-            </tr>
-          </thead>
-          <tbody id="isiTabelBulanan">
-            <tr><td colspan="4" class="teks-redup">Memuat rekap...</td></tr>
-          </tbody>
-        </table>
-      </div>
     </section>
   </div>
 
