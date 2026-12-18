@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List Harian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Halaman Awal: Identitas Siswa (Tengah & Background Babussalam.jpeg) -->
+  <section id="bagianLogin" class="halaman-login">
+    <div class="kartu-login">
+      <div class="ikon-header">🕌</div>
+      <h1>To Do List Harian</h1>
+      <p class="subjudul-login">Santri Pondok pesantren Babussalam Socah, Bangkalan</p>
+
+      <form id="formIdentitas">
+        <div class="grup-input">
+          <label for="inputKelas">Kelas</label>
+          <select id="inputKelas" required>
+            <option value="">-- Pilih Kelas --</option>
+            <option value="8A">8A</option>
+            <option value="8B">8B</option>
+          </select>
+        </div>
+        <div class="grup-input">
+          <label for="inputNama">Nama Santri</label>
+          <select id="inputNama" required disabled>
+            <option value="">Pilih kelas terlebih dahulu</option>
+          </select>
+        </div>
+        <button type="submit" id="tombolMasuk" class="tombol-utama">Buka Checklist Saya</button>
+        <p id="pesanLogin" class="pesan-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Halaman Utama: Checklist & Rekap Individu -->
+  <div id="bagianUtama" class="wadah tersembunyi">
+    <header>
+      <h1>To Do List Harian</h1>
+      <p>Pengisian kotak centang harian individu siswa (sheet <strong>Mei</strong>)</p>
+    </header>
+
+    <section class="kartu kontrol">
+      <div>
+        <strong id="infoSiswa">Nama Siswa</strong>
+        <div class="waktu" id="infoKelas">Kelas</div>
+      </div>
+      <button id="tombolGantiSiswa" class="tombol-sekunder" type="button">Ganti Nama</button>
+    </section>
+
+    <section class="kartu kontrol">
+      <div class="kelompok-kontrol">
+        <label for="pilihTanggal">Pilih Tanggal:</label>
+        <select id="pilihTanggal"></select>
+      </div>
+      <button id="tombolMuatUlang" class="tombol-sekunder" type="button">Muat Ulang</button>
+    </section>
+
+    <section class="kartu">
+      <h2>Ringkasan Tanggal <span id="labelTanggal">1</span> Mei</h2>
+      <div class="grid-ringkasan">
+        <div class="kotak-ringkasan">
+          <span>Aktivitas Terlaksana</span>
+          <strong id="jumlahSelesai">0 / 20</strong>
+        </div>
+        <div class="kotak-ringkasan">
+          <span>Persentase Keberhasilan</span>
+          <strong id="persenSelesai">0%</strong>
+        </div>
+      </div>
+      <div id="progresKategori">
+        <p class="teks-redup">Memuat data...</p>
+      </div>
+    </section>
+
+    <section class="kartu">
+      <h2>Daftar Centang Aktivitas</h2>
+      <form id="formCentang">
+        <div id="wadahCentang">
+          <p class="teks-redup">Memuat daftar aktivitas...</p>
+        </div>
+        <button type="submit" id="tombolSimpan" class="tombol-utama">Simpan ke Google Sheets</button>
+        <p id="pesanStatus" class="pesan-status"></p>
+      </form>
+    </section>
+
+    <section class="kartu">
+      <h2>Rekap Bulanan (Tanggal 1–31)</h2>
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Terlaksana</th>
+              <th>Persentase</th>
+              <th>Grafik</th>
+            </tr>
+          </thead>
+          <tbody id="isiTabelBulanan">
+            <tr><td colspan="4" class="teks-redup">Memuat rekap...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
