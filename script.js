@@ -1,254 +1,302 @@
-const URL_SKRIP = "https://script.google.com/macros/s/AKfycbwBgR0S_uVLATiZyNq1br21iJaXbQdVhy3nV8zpiPtIjItxZ3QOFoUJglVVJdtMaPMc/exec";
+const URL_SKRIP = "https://script.google.com/macros/s/AKfycbzIWVY-l9XrU4EqKK6D5BWAVN2zKgc5aAqclRFXbN1TCr7SkgSpcXLMVjrir_a9RKaJ/exec";
 
-let dataAplikasi = null;
-let siswaAktif = { nama: "", kelas: "" };
-
-const bagianLogin = document.getElementById("bagianLogin");
-const bagianUtama = document.getElementById("bagianUtama");
-const formIdentitas = document.getElementById("formIdentitas");
-const inputNama = document.getElementById("inputNama");
-const inputKelas = document.getElementById("inputKelas");
-const pesanLogin = document.getElementById("pesanLogin");
-const tombolMasuk = document.getElementById("tombolMasuk");
-
-const daftarNamaPerKelas = {
+const DAFTAR_AKUN = {
   "8A": [
-    "Ahmad Asril Amrullah",
-    "Ahsan Syahmi Fairuz",
-    "Alkhalifi Dzikri Ibrahim",
-    "Amirul Mukminin Noto. A",
-    "Anugrah Carryansah",
-    "Aryo Lintang",
-    "Avian Lutfi Nubaid",
-    "Fairuz Affan Wahyudi",
-    "Fathir Maulana Farabi",
-    "Ihsan Syahmi Fairuz",
-    "Mirza Zulfadhli",
-    "Moh. Fahriel Akbar Hidayat",
-    "Muh. Zabdan Akmal Maulana",
-    "Muhammad Athallah Choirul Amin",
-    "Muhammad Rois Alifian",
-    "Muhammad Tsaqif Almer Maulana",
-    "Nafis Daffa Ghulam Raasyid",
-    "Nauval Bastian Syahputra",
-    "Nuril Abdir Rohman",
-    "Rangga Yuki Wiranata",
-    "Ringgo Yuki Wiratama"
+    { nama: "Ahmad Asril Amrullah", pass: "8A-AA01" },
+    { nama: "Ahsan Syahmi Fairuz", pass: "8A-AS02" },
+    { nama: "Alkhalifi Dzikri Ibrahim", pass: "8A-AD03" },
+    { nama: "Amirul Mukminin Noto. A", pass: "8A-AM04" },
+    { nama: "Anugrah Carryansah", pass: "8A-AC05" },
+    { nama: "Aryo Lintang", pass: "8A-AL06" },
+    { nama: "Avian Lutfi Nubaid", pass: "8A-AN07" },
+    { nama: "Fairuz Affan Wahyudi", pass: "8A-FA08" },
+    { nama: "Fathir Maulana Farabi", pass: "8A-FM09" },
+    { nama: "Ihsan Syahmi Fairuz", pass: "8A-IS10" },
+    { nama: "Mirza Zulfadhli", pass: "8A-MZ11" },
+    { nama: "Moh. Fahriel Akbar Hidayat", pass: "8A-MF12" },
+    { nama: "Muh. Zabdan Akmal Maulana", pass: "8A-ZA13" },
+    { nama: "Muhammad Athallah Choirul Amin", pass: "8A-MA14" },
+    { nama: "Muhammad Rois Alifian", pass: "8A-MR15" },
+    { nama: "Muhammad Tsaqif Almer Maulana", pass: "8A-MT16" },
+    { nama: "Nafis Daffa Ghulam Raasyid", pass: "8A-ND17" },
+    { nama: "Nauval Bastian Syahputra", pass: "8A-NB18" },
+    { nama: "Nuril Abdir Rohman", pass: "8A-NA19" },
+    { nama: "Rangga Yuki Wiranata", pass: "8A-RY20" },
+    { nama: "Ringgo Yuki Wiratama", pass: "8A-RW21" }
   ],
   "8B": [
-    "Aida Fahira",
-    "Aisyabel Airly Ananta",
-    "Aura Dwi Azzarena",
-    "Cinta Cantika",
-    "Fitara Assaumu Ramadhani",
-    "Hasna Zahwa Sabrina",
-    "Humairatuzzahra",
-    "Lidya Salsabila",
-    "Maharani Fitri Anindya",
-    "Mahirah Dafiq Alhindan",
-    "Nadhiratus Sakinah Nur Zain",
-    "Nafiza Madinatul Jannah",
-    "Najla Auliya Nuraini",
-    "Nazwa Adellia Hafid",
-    "Nazwa Akifa Nabila",
-    "Nur Nafisah Dewi Mufarroha",
-    "Raisha Rayya Hidayat",
-    "Renata Batrisyha Handoko",
-    "Savalia Damayanti",
-    "Syarifah Utami Hermawan"
+    { nama: "Aida Fahira", pass: "8B-AF01" },
+    { nama: "Aisyabel Airly Ananta", pass: "8B-AA02" },
+    { nama: "Aura Dwi Azzarena", pass: "8B-AD03" },
+    { nama: "Cinta Cantika", pass: "8B-CC04" },
+    { nama: "Fitara Assaumu Ramadhani", pass: "8B-FA05" },
+    { nama: "Hasna Zahwa Sabrina", pass: "8B-HZ06" },
+    { nama: "Humairatuzzahra", pass: "8B-HM07" },
+    { nama: "Lidya Salsabila", pass: "8B-LS08" },
+    { nama: "Maharani Fitri Anindya", pass: "8B-MF09" },
+    { nama: "Mahirah Dafiq Alhindan", pass: "8B-MD10" },
+    { nama: "Nadhiratus Sakinah Nur Zain", pass: "8B-NS11" },
+    { nama: "Nafiza Madinatul Jannah", pass: "8B-NM12" },
+    { nama: "Najla Auliya Nuraini", pass: "8B-NA13" },
+    { nama: "Nazwa Adellia Hafid", pass: "8B-NH14" },
+    { nama: "Nazwa Akifa Nabila", pass: "8B-NN15" },
+    { nama: "Nur Nafisah Dewi Mufarroha", pass: "8B-ND16" },
+    { nama: "Raisha Rayya Hidayat", pass: "8B-RR17" },
+    { nama: "Renata Batrisyha Handoko", pass: "8B-RB18" },
+    { nama: "Savalia Damayanti", pass: "8B-SD19" },
+    { nama: "Syarifah Utami Hermawan", pass: "8B-SU20" }
   ]
 };
 
+let dataAplikasi = null;
+let siswaAktif = { kelas: "", nama: "", pass: "" };
+let tipeGrafik = { harian: "bar", bulanan: "bar" };
+let chartHarian = null;
+let chartBulanan = null;
+
+// Kontrol autosave
+let timerAutosave = null;
+let antreanSimpan = false;
+let sedangMenyimpan = false;
+
+const inputKelas = document.getElementById("inputKelas");
+const inputNama = document.getElementById("inputNama");
+const inputPassword = document.getElementById("inputPassword");
+const pesanLogin = document.getElementById("pesanLogin");
 const pilihTanggal = document.getElementById("pilihTanggal");
-const labelTanggal = document.getElementById("labelTanggal");
-const wadahCentang = document.getElementById("wadahCentang");
-const pesanStatus = document.getElementById("pesanStatus");
-const tombolSimpan = document.getElementById("tombolSimpan");
-const tombolMuatUlang = document.getElementById("tombolMuatUlang");
-const tombolGantiSiswa = document.getElementById("tombolGantiSiswa");
 
 for (let t = 1; t <= 31; t++) {
-  const opsi = document.createElement("option");
-  opsi.value = t;
-  opsi.textContent = `Tanggal ${t} Mei`;
-  pilihTanggal.appendChild(opsi);
+  const opt = document.createElement("option");
+  opt.value = t;
+  opt.textContent = `Tanggal ${t}`;
+  pilihTanggal.appendChild(opt);
 }
 
 inputKelas.addEventListener("change", () => {
-  const daftarNama = daftarNamaPerKelas[inputKelas.value] || [];
-  inputNama.options.length = 0;
-  inputNama.add(new Option("Pilih nama santri", ""));
-  daftarNama.forEach(nama => inputNama.add(new Option(nama, nama)));
-  inputNama.disabled = daftarNama.length === 0;
-});
+  const kelasTerpilih = inputKelas.value;
+  const daftar = DAFTAR_AKUN[kelasTerpilih] || [];
+  inputNama.innerHTML = `<option value="">-- Pilih Nama --</option>`;
 
-formIdentitas.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const nama = inputNama.value;
-  const kelas = inputKelas.value;
-  if (!nama || !daftarNamaPerKelas[kelas] || !daftarNamaPerKelas[kelas].includes(nama)) return;
-
-  siswaAktif = { nama, kelas };
-  tombolMasuk.disabled = true;
-  tombolMasuk.textContent = "Membuka sheet...";
-  pesanLogin.textContent = "";
-
-  const berhasil = await muatData();
-  if (berhasil) {
-    document.getElementById("infoSiswa").textContent = siswaAktif.nama;
-    document.getElementById("infoKelas").textContent = `Kelas ${siswaAktif.kelas}`;
-    bagianLogin.classList.add("tersembunyi");
-    bagianUtama.classList.remove("tersembunyi");
+  if (!kelasTerpilih) {
+    inputNama.disabled = true;
+    inputNama.innerHTML = `<option value="">-- Pilih Kelas Dahulu --</option>`;
+    return;
   }
 
-  tombolMasuk.disabled = false;
-  tombolMasuk.textContent = "Buka Checklist Saya";
+  daftar.forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item.nama;
+    opt.textContent = item.nama;
+    inputNama.appendChild(opt);
+  });
+  inputNama.disabled = false;
 });
 
-tombolGantiSiswa.addEventListener("click", () => {
-  bagianUtama.classList.add("tersembunyi");
-  bagianLogin.classList.remove("tersembunyi");
-  pesanStatus.textContent = "";
+function predikatSkor(persen) {
+  if (persen >= 81) return "Sangat Baik";
+  if (persen >= 61) return "Baik";
+  if (persen >= 41) return "Cukup";
+  if (persen >= 21) return "Kurang";
+  return "Sangat Kurang";
+}
+
+document.getElementById("formIdentitas").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const kelas = inputKelas.value;
+  const nama = inputNama.value;
+  const pass = inputPassword.value.trim();
+
+  const akunCocok = (DAFTAR_AKUN[kelas] || []).find(a => a.nama === nama && a.pass === pass);
+  if (!akunCocok) {
+    pesanLogin.style.color = "red";
+    pesanLogin.textContent = "Password tidak cocok dengan nama dan kelas yang dipilih.";
+    return;
+  }
+
+  siswaAktif = { kelas, nama, pass };
+  pesanLogin.textContent = "";
+
+  const ok = await muatData();
+  if (ok) {
+    document.getElementById("infoSiswa").textContent = nama;
+    document.getElementById("infoKelas").textContent = `Kelas ${kelas}`;
+    document.getElementById("bagianLogin").classList.add("tersembunyi");
+    document.getElementById("bagianUtama").classList.remove("tersembunyi");
+  }
+});
+
+document.getElementById("tombolKeluar").addEventListener("click", () => {
+  inputPassword.value = "";
+  document.getElementById("bagianUtama").classList.add("tersembunyi");
+  document.getElementById("bagianLogin").classList.remove("tersembunyi");
 });
 
 async function muatData() {
   try {
-    const url = `${URL_SKRIP}?kelas=${encodeURIComponent(siswaAktif.kelas)}&nama=${encodeURIComponent(siswaAktif.nama)}`;
-    const respon = await fetch(url);
-    dataAplikasi = await respon.json();
-
+    const url = `${URL_SKRIP}?kelas=${encodeURIComponent(siswaAktif.kelas)}&nama=${encodeURIComponent(siswaAktif.nama)}&password=${encodeURIComponent(siswaAktif.pass)}`;
+    const res = await fetch(url);
+    dataAplikasi = await res.json();
     if (dataAplikasi.error) {
       pesanLogin.style.color = "red";
       pesanLogin.textContent = dataAplikasi.error;
       return false;
     }
-
-    tampilkanHari();
-    tampilkanTabelBulanan();
+    renderChecklist3Kolom();
+    updateDashboard();
     return true;
-  } catch (err) {
+  } catch {
     pesanLogin.style.color = "red";
-    pesanLogin.textContent = "Gagal memuat data. Periksa URL aplikasi web dan izin akses.";
+    pesanLogin.textContent = "Gagal memuat data dari Google Sheets.";
     return false;
   }
 }
 
-function tampilkanHari() {
-  if (!dataAplikasi) return;
+function renderChecklist3Kolom() {
   const tanggal = Number(pilihTanggal.value);
-  labelTanggal.textContent = tanggal;
+  document.getElementById("labelTanggal").textContent = tanggal;
 
-  const kelompok = {};
+  const urutanKategori = ["BELAJAR", "HIDUP SEHAT", "IBADAH SUNNAH"];
+  const kelompok = { "BELAJAR": [], "HIDUP SEHAT": [], "IBADAH SUNNAH": [] };
+
   dataAplikasi.aktivitas.forEach((item, idx) => {
-    const kunci = item.investasi || "LAINNYA";
-    if (!kelompok[kunci]) kelompok[kunci] = [];
-    kelompok[kunci].push({ ...item, indeks: idx });
+    const kat = kelompok[item.investasi] ? item.investasi : "BELAJAR";
+    kelompok[kat].push({ ...item, idx });
   });
 
-  wadahCentang.innerHTML = "";
-  Object.entries(kelompok).forEach(([kategori, daftar]) => {
+  const wadah = document.getElementById("wadahCentang");
+  wadah.innerHTML = "";
+
+  urutanKategori.forEach(kat => {
     const blok = document.createElement("div");
     blok.className = "blok-kategori";
-    blok.innerHTML = `<div class="judul-kategori">${kategori}</div>`;
+    blok.innerHTML = `<div class="judul-kategori">${kat}</div>`;
 
-    daftar.forEach(item => {
-      const tercentang = item.hari[tanggal] === 1 ? "checked" : "";
-      const baris = document.createElement("label");
-      baris.className = "item-centang";
-      baris.innerHTML = `
-        <input type="checkbox" data-indeks="${item.indeks}" ${tercentang} />
+    kelompok[kat].forEach(item => {
+      const checked = item.hari[tanggal] === 1 ? "checked" : "";
+      const label = document.createElement("label");
+      label.className = "item-centang";
+      label.innerHTML = `
+        <input type="checkbox" data-indeks="${item.idx}" ${checked} />
         <div class="meta-centang">
           <span>${item.aktifitas}</span>
           <span class="waktu">${item.waktu}</span>
         </div>
       `;
-      baris.querySelector("input").addEventListener("change", perbaruiRingkasan);
-      blok.appendChild(baris);
+      label.querySelector("input").addEventListener("change", () => {
+        updateDashboard();
+        jadwalkanAutosave();
+      });
+      blok.appendChild(label);
     });
 
-    wadahCentang.appendChild(blok);
+    wadah.appendChild(blok);
   });
-
-  perbaruiRingkasan();
 }
 
-function perbaruiRingkasan() {
+function updateDashboard() {
   if (!dataAplikasi) return;
-  const kotak = document.querySelectorAll('#wadahCentang input[type="checkbox"]');
-  const total = dataAplikasi.jumlahAktivitas;
-  let selesai = 0;
+  const tanggal = Number(pilihTanggal.value);
+  const checkboxes = document.querySelectorAll('#wadahCentang input[type="checkbox"]');
+  const totalAkt = dataAplikasi.jumlahAktivitas;
 
-  const statistikKategori = {};
-  kotak.forEach(cb => {
+  let selesaiHari = 0;
+  const catDone = { "BELAJAR": 0, "HIDUP SEHAT": 0, "IBADAH SUNNAH": 0 };
+  const catTotal = { "BELAJAR": 0, "HIDUP SEHAT": 0, "IBADAH SUNNAH": 0 };
+
+  dataAplikasi.aktivitas.forEach(a => {
+    const k = catTotal[a.investasi] !== undefined ? a.investasi : "BELAJAR";
+    catTotal[k]++;
+  });
+
+  checkboxes.forEach(cb => {
     const idx = Number(cb.dataset.indeks);
-    const kat = dataAplikasi.aktivitas[idx].investasi;
-    if (!statistikKategori[kat]) statistikKategori[kat] = { selesai: 0, total: 0 };
-    statistikKategori[kat].total++;
+    const k = catTotal[dataAplikasi.aktivitas[idx].investasi] !== undefined ? dataAplikasi.aktivitas[idx].investasi : "BELAJAR";
     if (cb.checked) {
-      selesai++;
-      statistikKategori[kat].selesai++;
+      selesaiHari++;
+      catDone[k]++;
     }
   });
 
-  document.getElementById("jumlahSelesai").textContent = `${selesai} / ${total}`;
-  document.getElementById("persenSelesai").textContent = `${((selesai / total) * 100).toFixed(0)}%`;
+  const pctHari = Math.round((selesaiHari / totalAkt) * 100);
+  const predHari = predikatSkor(pctHari);
 
-  const wadahProgres = document.getElementById("progresKategori");
-  wadahProgres.innerHTML = "";
-  Object.entries(statistikKategori).forEach(([kat, stat]) => {
-    const persen = ((stat.selesai / stat.total) * 100).toFixed(0);
-    wadahProgres.innerHTML += `
-      <div class="item-progres">
-        <div class="label-progres">
-          <span><strong>${kat}</strong> (${stat.selesai}/${stat.total})</span>
-          <span>${persen}%</span>
-        </div>
-        <div class="batang-latar">
-          <div class="batang-isi" style="width: ${persen}%;"></div>
-        </div>
-      </div>
-    `;
+  const salinanHarian = [...dataAplikasi.selesaiHarian];
+  salinanHarian[tanggal - 1] = selesaiHari;
+  const totalTerlaksanaBulan = salinanHarian.reduce((a, b) => a + b, 0);
+  const pctBulan = Math.round((totalTerlaksanaBulan / (totalAkt * 31)) * 100);
+  const predBulan = predikatSkor(pctBulan);
+
+  document.getElementById("jumlahSelesai").textContent = `${selesaiHari}/${totalAkt}`;
+  document.getElementById("persenHarian").textContent = `${pctHari}%`;
+  document.getElementById("predikatHarian").textContent = predHari;
+  document.getElementById("persenBulanan").textContent = `${pctBulan}%`;
+  document.getElementById("predikatBulanan").textContent = predBulan;
+
+  const kategoriTerbaik = Object.keys(catDone).sort(
+    (a, b) => (catDone[b] / (catTotal[b] || 1)) - (catDone[a] / (catTotal[a] || 1))
+  )[0];
+  document.getElementById("teksAnalisa").textContent =
+    `Tanggal ${tanggal} Mei: ${pctHari}% (${predHari}). Akumulasi bulan Mei: ${pctBulan}% (${predBulan}). Kategori terkuat hari ini: ${kategoriTerbaik}.`;
+
+  const dataHariPct = Object.keys(catDone).map(k => Math.round((catDone[k] / (catTotal[k] || 1)) * 100));
+  chartHarian = renderChart(chartHarian, "chartHarian", tipeGrafik.harian, Object.keys(catDone), dataHariPct, "Persentase (%)");
+
+  const labelsBulan = ["Pekan 1", "Pekan 2", "Pekan 3", "Pekan 4", "Hari 29-31"];
+  const rentang = [[0, 7], [7, 14], [14, 21], [21, 28], [28, 31]];
+  const dataBulanPct = rentang.map(([awal, akhir]) => {
+    const slice = salinanHarian.slice(awal, akhir);
+    const sum = slice.reduce((a, b) => a + b, 0);
+    return Math.round((sum / (totalAkt * slice.length)) * 100);
+  });
+  chartBulanan = renderChart(chartBulanan, "chartBulanan", tipeGrafik.bulanan, labelsBulan, dataBulanPct, "Rata-rata (%)");
+}
+
+function renderChart(instance, canvasId, tipe, labels, data, label) {
+  if (instance) instance.destroy();
+  const ctx = document.getElementById(canvasId).getContext("2d");
+  return new Chart(ctx, {
+    type: tipe,
+    data: {
+      labels,
+      datasets: [{
+        label,
+        data,
+        backgroundColor: ["#2563eb", "#16a34a", "#f59e0b", "#8b5cf6", "#06b6d4"]
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: tipe === "bar" ? { y: { beginAtZero: true, max: 100 } } : {}
+    }
   });
 }
 
-function tampilkanTabelBulanan() {
-  const tbody = document.getElementById("isiTabelBulanan");
-  tbody.innerHTML = "";
-  const total = dataAplikasi.jumlahAktivitas;
+document.querySelectorAll(".btn-mini").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.target;
+    const tipe = btn.dataset.tipe;
+    tipeGrafik[target] = tipe;
+    document.querySelectorAll(`.btn-mini[data-target="${target}"]`).forEach(b => b.classList.remove("aktif"));
+    btn.classList.add("aktif");
+    updateDashboard();
+  });
+});
 
-  for (let t = 1; t <= 31; t++) {
-    const selesai = dataAplikasi.selesaiHarian[t - 1];
-    const persen = ((selesai / total) * 100).toFixed(0);
-    tbody.innerHTML += `
-      <tr>
-        <td><strong>${t} Mei</strong></td>
-        <td>${selesai} / ${total}</td>
-        <td>${persen}%</td>
-        <td style="min-width: 120px;">
-          <div class="batang-latar">
-            <div class="batang-isi" style="width: ${persen}%;"></div>
-          </div>
-        </td>
-      </tr>
-    `;
-  }
-}
-
-document.getElementById("formCentang").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!dataAplikasi) return;
-
-  const tanggal = Number(pilihTanggal.value);
-  const kotak = document.querySelectorAll('#wadahCentang input[type="checkbox"]');
+function ambilArrayCentangAktif() {
+  const checkboxes = document.querySelectorAll('#wadahCentang input[type="checkbox"]');
   const centang = Array(dataAplikasi.jumlahAktivitas).fill(0);
-
-  kotak.forEach(cb => {
+  checkboxes.forEach(cb => {
     centang[Number(cb.dataset.indeks)] = cb.checked ? 1 : 0;
   });
+  return centang;
+}
 
-  tombolSimpan.disabled = true;
-  tombolSimpan.textContent = "Menyimpan...";
-  pesanStatus.textContent = "";
+async function kirimCentangKeSheets(tanggal, centang) {
+  const pesan = document.getElementById("pesanStatus");
+  sedangMenyimpan = true;
+  pesan.style.color = "#2563eb";
+  pesan.textContent = `Menyimpan otomatis (Tanggal ${tanggal})...`;
 
   try {
     await fetch(URL_SKRIP, {
@@ -258,22 +306,53 @@ document.getElementById("formCentang").addEventListener("submit", async (e) => {
       body: JSON.stringify({
         kelas: siswaAktif.kelas,
         nama: siswaAktif.nama,
-        tanggal: tanggal,
-        centang: centang
+        password: siswaAktif.pass,
+        tanggal,
+        centang
       })
     });
-
-    pesanStatus.style.color = "green";
-    pesanStatus.textContent = `Tersimpan di sheet "${siswaAktif.kelas} - ${siswaAktif.nama}"!`;
-    setTimeout(muatData, 1200);
-  } catch (err) {
-    pesanStatus.style.color = "red";
-    pesanStatus.textContent = "Gagal menyimpan data. Periksa koneksi internet.";
+    pesan.style.color = "green";
+    pesan.textContent = `Tersimpan otomatis di sheet "${siswaAktif.kelas} - ${siswaAktif.nama}" (Tgl ${tanggal}).`;
+  } catch {
+    pesan.style.color = "red";
+    pesan.textContent = "Gagal autosave. Periksa koneksi internet.";
   } finally {
-    tombolSimpan.disabled = false;
-    tombolSimpan.textContent = "Simpan ke Google Sheets";
+    sedangMenyimpan = false;
+    if (antreanSimpan) {
+      antreanSimpan = false;
+      jadwalkanAutosave();
+    }
   }
-});
+}
 
-pilihTanggal.addEventListener("change", tampilkanHari);
-tombolMuatUlang.addEventListener("click", muatData);
+function jadwalkanAutosave() {
+  if (!dataAplikasi) return;
+
+  const tanggal = Number(pilihTanggal.value);
+  const centang = ambilArrayCentangAktif();
+
+  const prevCentang = dataAplikasi.aktivitas.map(a => a.hari[tanggal] || 0);
+  const prevTotal = prevCentang.reduce((s, v) => s + v, 0);
+  const newTotal = centang.reduce((s, v) => s + v, 0);
+
+  dataAplikasi.aktivitas.forEach((a, idx) => {
+    a.hari[tanggal] = centang[idx];
+  });
+  dataAplikasi.selesaiHarian[tanggal - 1] =
+    (dataAplikasi.selesaiHarian[tanggal - 1] || prevTotal) - prevTotal + newTotal;
+
+  clearTimeout(timerAutosave);
+  timerAutosave = setTimeout(() => {
+    if (sedangMenyimpan) {
+      antreanSimpan = true;
+      return;
+    }
+    kirimCentangKeSheets(tanggal, centang);
+  }, 500);
+}
+
+pilihTanggal.addEventListener("change", () => {
+  renderChecklist3Kolom();
+  updateDashboard();
+});
+document.getElementById("tombolMuatUlang").addEventListener("click", muatData);
