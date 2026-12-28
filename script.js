@@ -64,13 +64,29 @@ const inputNama = document.getElementById("inputNama");
 const inputPassword = document.getElementById("inputPassword");
 const pesanLogin = document.getElementById("pesanLogin");
 const pilihTanggal = document.getElementById("pilihTanggal");
+const pilihBulan = document.getElementById("pilihBulan");
+const NAMA_BULAN = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+];
 
-for (let t = 1; t <= 31; t++) {
-  const opt = document.createElement("option");
-  opt.value = t;
-  opt.textContent = `Tanggal ${t}`;
-  pilihTanggal.appendChild(opt);
+function isiPilihanTanggal() {
+  const tanggalSebelumnya = Number(pilihTanggal.value) || 1;
+  const bulan = Number(pilihBulan.value);
+  const jumlahHari = new Date(new Date().getFullYear(), bulan + 1, 0).getDate();
+  pilihTanggal.innerHTML = "";
+
+  for (let tanggal = 1; tanggal <= jumlahHari; tanggal++) {
+    const opsi = document.createElement("option");
+    opsi.value = tanggal;
+    opsi.textContent = `${tanggal}`;
+    pilihTanggal.appendChild(opsi);
+  }
+
+  pilihTanggal.value = String(Math.min(tanggalSebelumnya, jumlahHari));
 }
+
+isiPilihanTanggal();
 
 inputKelas.addEventListener("change", () => {
   const kelasTerpilih = inputKelas.value;
@@ -153,7 +169,8 @@ async function muatData() {
 
 function renderChecklist3Kolom() {
   const tanggal = Number(pilihTanggal.value);
-  document.getElementById("labelTanggal").textContent = tanggal;
+  const bulan = NAMA_BULAN[Number(pilihBulan.value)];
+  document.getElementById("labelTanggal").textContent = `${tanggal} ${bulan}`;
 
   const urutanKategori = ["BELAJAR", "HIDUP SEHAT", "IBADAH SUNNAH"];
   const kelompok = { "BELAJAR": [], "HIDUP SEHAT": [], "IBADAH SUNNAH": [] };
@@ -196,6 +213,12 @@ function renderChecklist3Kolom() {
 function updateDashboard() {
   if (!dataAplikasi) return;
   const tanggal = Number(pilihTanggal.value);
+  const bulan = NAMA_BULAN[Number(pilihBulan.value)];
+  const jumlahHariBulan = new Date(
+    new Date().getFullYear(),
+    Number(pilihBulan.value) + 1,
+    0
+  ).getDate();
   const checkboxes = document.querySelectorAll('#wadahCentang input[type="checkbox"]');
   const totalAkt = dataAplikasi.jumlahAktivitas;
 
@@ -222,8 +245,9 @@ function updateDashboard() {
 
   const salinanHarian = [...dataAplikasi.selesaiHarian];
   salinanHarian[tanggal - 1] = selesaiHari;
-  const totalTerlaksanaBulan = salinanHarian.reduce((a, b) => a + b, 0);
-  const pctBulan = Math.round((totalTerlaksanaBulan / (totalAkt * 31)) * 100);
+  const dataHarianBulan = salinanHarian.slice(0, jumlahHariBulan);
+  const totalTerlaksanaBulan = dataHarianBulan.reduce((a, b) => a + b, 0);
+  const pctBulan = Math.round((totalTerlaksanaBulan / (totalAkt * jumlahHariBulan)) * 100);
   const predBulan = predikatSkor(pctBulan);
 
   document.getElementById("jumlahSelesai").textContent = `${selesaiHari}/${totalAkt}`;
@@ -231,23 +255,26 @@ function updateDashboard() {
   document.getElementById("predikatHarian").textContent = predHari;
   document.getElementById("persenBulanan").textContent = `${pctBulan}%`;
   document.getElementById("predikatBulanan").textContent = predBulan;
+  document.getElementById("labelBulan").textContent = bulan;
 
   const kategoriTerbaik = Object.keys(catDone).sort(
     (a, b) => (catDone[b] / (catTotal[b] || 1)) - (catDone[a] / (catTotal[a] || 1))
   )[0];
   document.getElementById("teksAnalisa").textContent =
-    `Tanggal ${tanggal} Mei: ${pctHari}% (${predHari}). Akumulasi bulan Mei: ${pctBulan}% (${predBulan}). Kategori terkuat hari ini: ${kategoriTerbaik}.`;
+    `Tanggal ${tanggal} ${bulan}: ${pctHari}% (${predHari}). Akumulasi bulan ${bulan}: ${pctBulan}% (${predBulan}). Kategori terkuat hari ini: ${kategoriTerbaik}.`;
 
   const dataHariPct = Object.keys(catDone).map(k => Math.round((catDone[k] / (catTotal[k] || 1)) * 100));
   chartHarian = renderChart(chartHarian, "chartHarian", tipeGrafik.harian, Object.keys(catDone), dataHariPct, "Persentase (%)");
 
-  const labelsBulan = ["Pekan 1", "Pekan 2", "Pekan 3", "Pekan 4", "Hari 29-31"];
-  const rentang = [[0, 7], [7, 14], [14, 21], [21, 28], [28, 31]];
-  const dataBulanPct = rentang.map(([awal, akhir]) => {
+  const labelsBulan = [];
+  const dataBulanPct = [];
+  for (let awal = 0; awal < jumlahHariBulan; awal += 7) {
+    const akhir = Math.min(awal + 7, jumlahHariBulan);
     const slice = salinanHarian.slice(awal, akhir);
     const sum = slice.reduce((a, b) => a + b, 0);
-    return Math.round((sum / (totalAkt * slice.length)) * 100);
-  });
+    labelsBulan.push(`Pekan ${labelsBulan.length + 1}`);
+    dataBulanPct.push(Math.round((sum / (totalAkt * slice.length)) * 100));
+  }
   chartBulanan = renderChart(chartBulanan, "chartBulanan", tipeGrafik.bulanan, labelsBulan, dataBulanPct, "Rata-rata (%)");
 }
 
@@ -350,6 +377,12 @@ function jadwalkanAutosave() {
     kirimCentangKeSheets(tanggal, centang);
   }, 500);
 }
+
+pilihBulan.addEventListener("change", () => {
+  isiPilihanTanggal();
+  renderChecklist3Kolom();
+  updateDashboard();
+});
 
 pilihTanggal.addEventListener("change", () => {
   renderChecklist3Kolom();
