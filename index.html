@@ -53,6 +53,21 @@
         <div class="waktu" id="infoKelas">Kelas</div>
       </div>
       <div class="kelompok-kontrol">
+        <label for="pilihBulan">Bulan:</label>
+        <select id="pilihBulan">
+          <option value="0">Januari</option>
+          <option value="1">Februari</option>
+          <option value="2">Maret</option>
+          <option value="3">April</option>
+          <option value="4" selected>Mei</option>
+          <option value="5">Juni</option>
+          <option value="6">Juli</option>
+          <option value="7">Agustus</option>
+          <option value="8">September</option>
+          <option value="9">Oktober</option>
+          <option value="10">November</option>
+          <option value="11">Desember</option>
+        </select>
         <label for="pilihTanggal">Tanggal:</label>
         <select id="pilihTanggal"></select>
         <button id="tombolMuatUlang" class="tombol-sekunder" type="button">Muat Ulang</button>
@@ -65,7 +80,7 @@
       <div class="grid-grafik">
         <div class="kotak-grafik">
           <div class="kepala-grafik">
-            <h3>Persentase Harian (Tgl <span id="labelTanggal">1</span>)</h3>
+            <h3>Persentase Harian (<span id="labelTanggal">1 Mei</span>)</h3>
             <div class="grup-toggle">
               <button type="button" class="btn-mini aktif" data-target="harian" data-tipe="bar">Bar</button>
               <button type="button" class="btn-mini" data-target="harian" data-tipe="pie">Pie</button>
@@ -76,7 +91,7 @@
 
         <div class="kotak-grafik">
           <div class="kepala-grafik">
-            <h3>Persentase Bulanan (Mei)</h3>
+            <h3>Persentase Bulanan (<span id="labelBulan">Mei</span>)</h3>
             <div class="grup-toggle">
               <button type="button" class="btn-mini aktif" data-target="bulanan" data-tipe="bar">Bar</button>
               <button type="button" class="btn-mini" data-target="bulanan" data-tipe="pie">Pie</button>
