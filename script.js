@@ -196,7 +196,6 @@ function renderChecklist3Kolom() {
         <input type="checkbox" data-indeks="${item.idx}" ${checked} />
         <div class="meta-centang">
           <span>${item.aktifitas}</span>
-          <span class="waktu">${item.waktu}</span>
         </div>
       `;
       label.querySelector("input").addEventListener("change", () => {
